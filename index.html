@@ -17,7 +17,7 @@ input{width:100%;font:inherit;font-size:1.7rem;text-align:center;letter-spacing:
 input:focus{border-color:#6d1fb5;box-shadow:0 0 0 4px #e9dcf7}
 button{width:100%;margin-top:16px;font:inherit;font-size:1.35rem;font-weight:700;padding:16px;border:0;border-radius:16px;background:#6d1fb5;color:#fff;cursor:pointer}
 button:active{background:#561794}
-#er{min-height:1.4em;margin:12px 0 0;color:#c0262d;font-weight:600}
+.alt{background:#fff;color:#6d1fb5;border:2px solid #6d1fb5}.alt:active{background:#f3e8fb}#ih{margin:14px 0 0;font-size:1.05rem;line-height:1.5;color:#2a1a40;text-align:left;background:#f6effc;border-radius:14px;padding:14px}#er{min-height:1.4em;margin:12px 0 0;color:#c0262d;font-weight:600}
 </style>
 <link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#6d1fb5"><link rel="icon" type="image/png" href="icon-192.png"><link rel="apple-touch-icon" href="apple-touch-icon.png"><meta name="apple-mobile-web-app-capable" content="yes"><meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Baile en Silla"><meta name="apple-mobile-web-app-status-bar-style" content="default"><script>if('serviceWorker' in navigator)window.addEventListener('load',function(){navigator.serviceWorker.register('sw.js')})</script></head>
 <body>
@@ -30,6 +30,8 @@ button:active{background:#561794}
 <button type="submit">Ingresar</button>
 <div id="er" role="alert"></div>
 </form>
+<button id="inst" type="button" class="alt" hidden>📲 Instalar app en tu celular</button>
+<p id="ih" hidden></p>
 </main>
 <script>
 (function(){
@@ -44,6 +46,20 @@ var v=document.getElementById('k').value.trim();
 if(v===K){try{localStorage.setItem('bs_ok','1')}catch(x){}location.href='app.html'}
 else{document.getElementById('er').textContent='Clave incorrecta. Inténtalo de nuevo.';document.getElementById('k').value='';document.getElementById('k').focus()}
 };
+})();
+</script>
+<script>
+(function(){
+var dp=null,b=document.getElementById('inst'),t=document.getElementById('ih');
+if(window.matchMedia('(display-mode: standalone)').matches||navigator.standalone)return;
+b.hidden=false;
+window.addEventListener('beforeinstallprompt',function(e){e.preventDefault();dp=e});
+window.addEventListener('appinstalled',function(){b.hidden=true;t.hidden=true});
+b.onclick=function(){
+if(dp){dp.prompt();dp.userChoice.then(function(){dp=null});return}
+var ios=/iphone|ipad|ipod/i.test(navigator.userAgent);
+t.innerHTML=ios?'<b>En iPhone:</b> abre esta página en <b>Safari</b>, toca el botón de compartir (cuadrado con flecha) y elige <b>Agregar a pantalla de inicio</b>.':'<b>En Android:</b> abre esta página en <b>Chrome</b> (si estás dentro de WhatsApp u otra app, toca ⋮ y elige <b>Abrir en Chrome</b>). Luego toca ⋮ y <b>Instalar app</b> o <b>Agregar a pantalla principal</b>.';
+t.hidden=false};
 })();
 </script>
 </body>
