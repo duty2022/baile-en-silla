@@ -26,7 +26,7 @@ button:active{background:#561794}
 <h1>Bienvenido/a</h1>
 <p>Escribe tu clave para ingresar</p>
 <form id="f" autocomplete="off">
-<input id="k" type="password" inputmode="numeric" placeholder="••••" aria-label="Clave" autocomplete="off">
+<input id="k" type="password" inputmode="numeric" placeholder="••••••" maxlength="6" aria-label="Clave" autocomplete="off">
 <button type="submit">Ingresar</button>
 <div id="er" role="alert"></div>
 </form>
@@ -35,15 +35,15 @@ button:active{background:#561794}
 </main>
 <script>
 (function(){
-var K='1528';
+var K='152806';
 try{
 if(location.search.indexOf('salir')>-1)localStorage.removeItem('bs_ok');
-else if(localStorage.getItem('bs_ok')==='1'){location.replace('app.html');return}
+else if(localStorage.getItem('bs_ok')==='2'){location.replace('app.html');return}
 }catch(e){}
 document.getElementById('f').onsubmit=function(e){
 e.preventDefault();
 var v=document.getElementById('k').value.trim();
-if(v===K){try{localStorage.setItem('bs_ok','1')}catch(x){}location.href='app.html'}
+if(v===K){try{localStorage.setItem('bs_ok','2')}catch(x){}location.href='app.html'}
 else{document.getElementById('er').textContent='Clave incorrecta. Inténtalo de nuevo.';document.getElementById('k').value='';document.getElementById('k').focus()}
 };
 })();
