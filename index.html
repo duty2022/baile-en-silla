@@ -14,7 +14,7 @@ body{margin:0;background:#fff;color:#2a1a40;font-family:system-ui,-apple-system,
 h1{font-size:1.5rem;margin:0 0 6px;color:#1b2a5c}
 p{margin:0 0 20px;color:#6b5a85}
 input{width:100%;font:inherit;font-size:1.7rem;text-align:center;letter-spacing:.35em;padding:16px;border:2px solid #cdb8ea;border-radius:16px;background:#fff;color:#2a1a40;outline:none}
-input:focus{border-color:#6d1fb5;box-shadow:0 0 0 4px #e9dcf7}
+input::placeholder{font-size:1.15rem;letter-spacing:normal;color:#8a7da3}input:focus{border-color:#6d1fb5;box-shadow:0 0 0 4px #e9dcf7}
 button{width:100%;margin-top:16px;font:inherit;font-size:1.35rem;font-weight:700;padding:16px;border:0;border-radius:16px;background:#6d1fb5;color:#fff;cursor:pointer}
 button:active{background:#561794}
 .alt{background:#fff;color:#6d1fb5;border:2px solid #6d1fb5}.alt:active{background:#f3e8fb}#ih{margin:14px 0 0;font-size:1.05rem;line-height:1.5;color:#2a1a40;text-align:left;background:#f6effc;border-radius:14px;padding:14px}#er{min-height:1.4em;margin:12px 0 0;color:#c0262d;font-weight:600}
@@ -26,7 +26,7 @@ button:active{background:#561794}
 <h1>Bienvenido/a</h1>
 <p>Escribe tu clave para ingresar</p>
 <form id="f" autocomplete="off">
-<input id="k" type="password" inputmode="numeric" placeholder="••••••" maxlength="6" aria-label="Clave" autocomplete="off">
+<input id="k" type="password" inputmode="numeric" placeholder="Clave de 6 números" maxlength="6" aria-label="Clave" autocomplete="off">
 <button type="submit">Ingresar</button>
 <div id="er" role="alert"></div>
 </form>
